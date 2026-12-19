@@ -30,3 +30,4 @@ public import Kakin.CondensedMatter.TightBindingChain.MaxCurrentState.Uncertaint
 public import Kakin.CondensedMatter.TightBindingChain.Open.LocalizedUncertainty
 public import Kakin.CondensedMatter.TightBindingChain.Open.Uncertainty
 public import Kakin.CondensedMatter.TightBindingChain.VelocityBand.Width
+public import Kakin.Relativity.PauliMatrices.Anticommuting
