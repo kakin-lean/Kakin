@@ -1,0 +1,45 @@
+name: Update Mathlib
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Move to the latest Mathlib and its toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain \
+            -o lean-toolchain
+          lake update
+
+      - name: Build with warnings as errors
+        run: lake build --wfail
+
+      - name: Check that only the standard axioms are used
+        run: lake env lean --run scripts/CheckAxioms.lean
+
+      - name: Open a pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/update-mathlib
+          commit-message: "chore(deps): update Mathlib"
+          title: "chore(deps): update Mathlib"
+          body: |
+            Weekly update of Mathlib and the Lean toolchain. This workflow already built the
+            library with `--wfail` and ran the axiom check on the new versions.
+          delete-branch: true

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Forbid set_option
+        run: |
+          if grep -rn --include='*.lean' -w 'set_option' Kakin Kakin.lean; then
+            echo "::error::set_option is not allowed in the library"
+            exit 1
+          fi
+
+      - name: Build with warnings as errors
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: true
+          build-args: "--wfail"
+
+      - name: Check that only the standard axioms are used
+        run: lake env lean --run scripts/CheckAxioms.lean
