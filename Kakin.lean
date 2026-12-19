@@ -32,3 +32,4 @@ public import Kakin.CondensedMatter.TightBindingChain.Open.Uncertainty
 public import Kakin.CondensedMatter.TightBindingChain.VelocityBand.Width
 public import Kakin.Relativity.PauliMatrices.Anticommuting
 public import Kakin.Particles.QED.GammaMatrices
+public import Kakin.QuantumMechanics.Blackbody.RayleighJeans
