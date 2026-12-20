@@ -60,3 +60,11 @@ public import Kakin.NRS3Bekenstein.BoundaryBits
 public import Kakin.NRS3Bekenstein.BekensteinBound
 public import Kakin.NRS3Bekenstein.CosmologicalConstant
 public import Kakin.NRS3Bekenstein.OperationalLimit
+public import Kakin.NRS3QuantumInformation.BitErasure
+public import Kakin.NRS3QuantumInformation.BitThreshold
+public import Kakin.NRS3QuantumInformation.CoherenceConstant
+public import Kakin.NRS3QuantumInformation.CutCost
+public import Kakin.NRS3QuantumInformation.GolabGate
+public import Kakin.NRS3QuantumInformation.Golab.Hexagon
+public import Kakin.NRS3QuantumInformation.Golab.OrbitStability
+public import Kakin.NRS3QuantumInformation.HorizonCost
