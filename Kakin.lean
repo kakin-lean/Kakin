@@ -34,3 +34,8 @@ public import Kakin.Relativity.PauliMatrices.Anticommuting
 public import Kakin.Particles.QED.GammaMatrices
 public import Kakin.QuantumMechanics.Blackbody.RayleighJeans
 public import Kakin.Relativity.Fermions.Dirac.MinimalDimension
+public import Kakin.ProbabilisticTheory.HilbertSpace.State.DensityUncertainty
+public import Kakin.CondensedMatter.Crystal.PointGroup.Orthorhombic
+public import Kakin.CondensedMatter.Crystal.PointGroup.Monoclinic
+public import Kakin.CondensedMatter.Crystal.PointGroup.Rhombohedral
+public import Kakin.CondensedMatter.Crystal.PointGroup.TetragonalHexagonal
