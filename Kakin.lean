@@ -56,6 +56,10 @@ public import Kakin.QuantumMechanics.MandelstamTamm1945
 public import Kakin.QuantumMechanics.Penrose1996_SpeedLimit
 public import Kakin.NRS3Rovelli.AreaSpectrum
 public import Kakin.NRS3Rovelli.PunctureEntropy
+public import Kakin.NRS3Rovelli.LinkPuncture
+public import Kakin.NRS3Rovelli.Ceiling
+public import Kakin.NRS3Rovelli.OpenCubeBridge
+public import Kakin.NRS3Rovelli.CubeXYZ
 public import Kakin.NRS3Bekenstein.BoundaryBits
 public import Kakin.NRS3Bekenstein.BekensteinBound
 public import Kakin.NRS3Bekenstein.CosmologicalConstant
