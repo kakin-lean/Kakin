@@ -45,3 +45,4 @@ public import Kakin.Analysis.InnerProductSpace.LinearPMap.Uncertainty
 public import Kakin.Analysis.Matrix.Z2Transfer
 public import Kakin.Combinatorics.SimpleGraph.AdjMatrix.BoxProd
 public import Kakin.Analysis.SpecialFunctions.Hyperbolic.ComplexPeriods
+public import Kakin.Analysis.SpecialFunctions.Trigonometric.SphereCurvature
