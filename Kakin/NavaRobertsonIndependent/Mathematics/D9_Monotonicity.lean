@@ -93,10 +93,10 @@ private lemma cos_taylor_lower {x : ℝ} (hx : 0 ≤ x) :
   simp only [f, Real.cos_zero] at h
   nlinarith
 
-/- A rational Bernstein-box certificate for the polynomial remainder used
-below.  The box is `0 ≤ y ≤ 1/5`, `3 ≤ p ≤ 22/7`. -/
-set_option maxHeartbeats 4000000 in
-set_option maxRecDepth 4000 in
+/- Elementary polynomial bound for the remainder used below.
+The box is `0 ≤ y ≤ 1/5`, `3 ≤ p ≤ 22/7`. Setting `t = p * y ∈ [0, 22/35]` and
+`s = t² ∈ [0, 2/5]`, we group by powers of `p²` and bound each univariate cubic
+on `[0, 22/35]` directly. -/
 private lemma remainder_poly_neg {y p : ℝ}
     (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 5)
     (hp0 : 3 ≤ p) (hp1 : p ≤ 22 / 7) :
@@ -108,230 +108,140 @@ private lemma remainder_poly_neg {y p : ℝ}
       7680 * p ^ 4 * y ^ 3 - 5760 * p ^ 4 * y ^ 2 +
       7680 * p ^ 4 * y + 34560 * p ^ 2 * y ^ 2 -
       46080 * p ^ 2 * y - 11520 * p ^ 2 + 69120) / 5760 < 0 := by
-  let u : ℝ := 5 * y
-  let v : ℝ := 7 * p - 21
-  have hu0 : 0 ≤ u := by dsimp [u]; positivity
-  have hu1 : 0 ≤ 1 - u := by dsimp [u]; norm_num at hy1 ⊢; linarith
-  have hv0 : 0 ≤ v := by dsimp [v]; linarith
-  have hv1 : 0 ≤ 1 - v := by dsimp [v]; norm_num at hp1 ⊢; linarith
-  have hb_0_0 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_0_1 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_0_2 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_0_3 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_0_4 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_0_5 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_0_6 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_0_7 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_0_8 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_0_9 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_0_10 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_0_11 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_0_12 : 0 ≤ u ^ 0 * (1 - u) ^ 12 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_1_0 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_1_1 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_1_2 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_1_3 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_1_4 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_1_5 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_1_6 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_1_7 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_1_8 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_1_9 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_1_10 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_1_11 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_1_12 : 0 ≤ u ^ 1 * (1 - u) ^ 11 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_2_0 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_2_1 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_2_2 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_2_3 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_2_4 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_2_5 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_2_6 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_2_7 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_2_8 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_2_9 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_2_10 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_2_11 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_2_12 : 0 ≤ u ^ 2 * (1 - u) ^ 10 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_3_0 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_3_1 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_3_2 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_3_3 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_3_4 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_3_5 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_3_6 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_3_7 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_3_8 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_3_9 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_3_10 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_3_11 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_3_12 : 0 ≤ u ^ 3 * (1 - u) ^ 9 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_4_0 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_4_1 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_4_2 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_4_3 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_4_4 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_4_5 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_4_6 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_4_7 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_4_8 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_4_9 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_4_10 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_4_11 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_4_12 : 0 ≤ u ^ 4 * (1 - u) ^ 8 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_5_0 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_5_1 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_5_2 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_5_3 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_5_4 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_5_5 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_5_6 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_5_7 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_5_8 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_5_9 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_5_10 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_5_11 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_5_12 : 0 ≤ u ^ 5 * (1 - u) ^ 7 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_6_0 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_6_1 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_6_2 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_6_3 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_6_4 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_6_5 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_6_6 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_6_7 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_6_8 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_6_9 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_6_10 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_6_11 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_6_12 : 0 ≤ u ^ 6 * (1 - u) ^ 6 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_7_0 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_7_1 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_7_2 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_7_3 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_7_4 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_7_5 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_7_6 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_7_7 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_7_8 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_7_9 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_7_10 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_7_11 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_7_12 : 0 ≤ u ^ 7 * (1 - u) ^ 5 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_8_0 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_8_1 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_8_2 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_8_3 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_8_4 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_8_5 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_8_6 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_8_7 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_8_8 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_8_9 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_8_10 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_8_11 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_8_12 : 0 ≤ u ^ 8 * (1 - u) ^ 4 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_9_0 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_9_1 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_9_2 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_9_3 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_9_4 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_9_5 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_9_6 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_9_7 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_9_8 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_9_9 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_9_10 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_9_11 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_9_12 : 0 ≤ u ^ 9 * (1 - u) ^ 3 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_10_0 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_10_1 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_10_2 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_10_3 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_10_4 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_10_5 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_10_6 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_10_7 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_10_8 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_10_9 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_10_10 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_10_11 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_10_12 : 0 ≤ u ^ 10 * (1 - u) ^ 2 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_11_0 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_11_1 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_11_2 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_11_3 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_11_4 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_11_5 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_11_6 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_11_7 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_11_8 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_11_9 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_11_10 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_11_11 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_11_12 : 0 ≤ u ^ 11 * (1 - u) ^ 1 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  have hb_12_0 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 0 * (1 - v) ^ 12) := by positivity
-  have hb_12_1 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 1 * (1 - v) ^ 11) := by positivity
-  have hb_12_2 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 2 * (1 - v) ^ 10) := by positivity
-  have hb_12_3 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 3 * (1 - v) ^ 9) := by positivity
-  have hb_12_4 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 4 * (1 - v) ^ 8) := by positivity
-  have hb_12_5 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 5 * (1 - v) ^ 7) := by positivity
-  have hb_12_6 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 6 * (1 - v) ^ 6) := by positivity
-  have hb_12_7 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 7 * (1 - v) ^ 5) := by positivity
-  have hb_12_8 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 8 * (1 - v) ^ 4) := by positivity
-  have hb_12_9 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 9 * (1 - v) ^ 3) := by positivity
-  have hb_12_10 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 10 * (1 - v) ^ 2) := by positivity
-  have hb_12_11 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 11 * (1 - v) ^ 1) := by positivity
-  have hb_12_12 : 0 ≤ u ^ 12 * (1 - u) ^ 0 * (v ^ 12 * (1 - v) ^ 0) := by positivity
-  dsimp [u, v] at hb_0_0 hb_0_1 hb_0_2 hb_0_3 hb_0_4 hb_0_5 hb_0_6 hb_0_7 hb_0_8 hb_0_9 hb_0_10
-                  hb_0_11 hb_0_12 hb_1_0 hb_1_1 hb_1_2 hb_1_3 hb_1_4 hb_1_5 hb_1_6 hb_1_7 hb_1_8
-                  hb_1_9 hb_1_10 hb_1_11 hb_1_12 hb_2_0 hb_2_1 hb_2_2 hb_2_3 hb_2_4 hb_2_5 hb_2_6
-                  hb_2_7 hb_2_8 hb_2_9 hb_2_10 hb_2_11 hb_2_12 hb_3_0 hb_3_1 hb_3_2 hb_3_3 hb_3_4
-                  hb_3_5 hb_3_6 hb_3_7 hb_3_8 hb_3_9 hb_3_10 hb_3_11 hb_3_12 hb_4_0 hb_4_1 hb_4_2
-                  hb_4_3 hb_4_4 hb_4_5 hb_4_6 hb_4_7 hb_4_8 hb_4_9 hb_4_10 hb_4_11 hb_4_12 hb_5_0
-                  hb_5_1 hb_5_2 hb_5_3 hb_5_4 hb_5_5 hb_5_6 hb_5_7 hb_5_8 hb_5_9 hb_5_10 hb_5_11
-                  hb_5_12 hb_6_0 hb_6_1 hb_6_2 hb_6_3 hb_6_4 hb_6_5 hb_6_6 hb_6_7 hb_6_8 hb_6_9
-                  hb_6_10 hb_6_11 hb_6_12 hb_7_0 hb_7_1 hb_7_2 hb_7_3 hb_7_4 hb_7_5 hb_7_6 hb_7_7
-                  hb_7_8 hb_7_9 hb_7_10 hb_7_11 hb_7_12 hb_8_0 hb_8_1 hb_8_2 hb_8_3 hb_8_4 hb_8_5
-                  hb_8_6 hb_8_7 hb_8_8 hb_8_9 hb_8_10 hb_8_11 hb_8_12 hb_9_0 hb_9_1 hb_9_2 hb_9_3
-                  hb_9_4 hb_9_5 hb_9_6 hb_9_7 hb_9_8 hb_9_9 hb_9_10 hb_9_11 hb_9_12 hb_10_0 hb_10_1
-                  hb_10_2 hb_10_3 hb_10_4 hb_10_5 hb_10_6 hb_10_7 hb_10_8 hb_10_9 hb_10_10 hb_10_11
-                  hb_10_12 hb_11_0 hb_11_1 hb_11_2 hb_11_3 hb_11_4 hb_11_5 hb_11_6 hb_11_7 hb_11_8
-                  hb_11_9 hb_11_10 hb_11_11 hb_11_12 hb_12_0 hb_12_1 hb_12_2 hb_12_3 hb_12_4
-                  hb_12_5 hb_12_6 hb_12_7 hb_12_8 hb_12_9 hb_12_10 hb_12_11 hb_12_12 ⊢
-  ring_nf at hb_0_0 hb_0_1 hb_0_2 hb_0_3 hb_0_4 hb_0_5 hb_0_6 hb_0_7 hb_0_8 hb_0_9 hb_0_10 hb_0_11
-             hb_0_12 hb_1_0 hb_1_1 hb_1_2 hb_1_3 hb_1_4 hb_1_5 hb_1_6 hb_1_7 hb_1_8 hb_1_9 hb_1_10
-             hb_1_11 hb_1_12 hb_2_0 hb_2_1 hb_2_2 hb_2_3 hb_2_4 hb_2_5 hb_2_6 hb_2_7 hb_2_8 hb_2_9
-             hb_2_10 hb_2_11 hb_2_12 hb_3_0 hb_3_1 hb_3_2 hb_3_3 hb_3_4 hb_3_5 hb_3_6 hb_3_7 hb_3_8
-             hb_3_9 hb_3_10 hb_3_11 hb_3_12 hb_4_0 hb_4_1 hb_4_2 hb_4_3 hb_4_4 hb_4_5 hb_4_6 hb_4_7
-             hb_4_8 hb_4_9 hb_4_10 hb_4_11 hb_4_12 hb_5_0 hb_5_1 hb_5_2 hb_5_3 hb_5_4 hb_5_5 hb_5_6
-             hb_5_7 hb_5_8 hb_5_9 hb_5_10 hb_5_11 hb_5_12 hb_6_0 hb_6_1 hb_6_2 hb_6_3 hb_6_4 hb_6_5
-             hb_6_6 hb_6_7 hb_6_8 hb_6_9 hb_6_10 hb_6_11 hb_6_12 hb_7_0 hb_7_1 hb_7_2 hb_7_3 hb_7_4
-             hb_7_5 hb_7_6 hb_7_7 hb_7_8 hb_7_9 hb_7_10 hb_7_11 hb_7_12 hb_8_0 hb_8_1 hb_8_2 hb_8_3
-             hb_8_4 hb_8_5 hb_8_6 hb_8_7 hb_8_8 hb_8_9 hb_8_10 hb_8_11 hb_8_12 hb_9_0 hb_9_1 hb_9_2
-             hb_9_3 hb_9_4 hb_9_5 hb_9_6 hb_9_7 hb_9_8 hb_9_9 hb_9_10 hb_9_11 hb_9_12 hb_10_0
-             hb_10_1 hb_10_2 hb_10_3 hb_10_4 hb_10_5 hb_10_6 hb_10_7 hb_10_8 hb_10_9 hb_10_10
-             hb_10_11 hb_10_12 hb_11_0 hb_11_1 hb_11_2 hb_11_3 hb_11_4 hb_11_5 hb_11_6 hb_11_7
-             hb_11_8 hb_11_9 hb_11_10 hb_11_11 hb_11_12 hb_12_0 hb_12_1 hb_12_2 hb_12_3 hb_12_4
-             hb_12_5 hb_12_6 hb_12_7 hb_12_8 hb_12_9 hb_12_10 hb_12_11 hb_12_12 ⊢
-  linarith [hb_0_0, hb_0_1, hb_0_2, hb_0_3, hb_0_4, hb_0_5, hb_0_6, hb_0_7, hb_0_8, hb_0_9,
-            hb_0_10, hb_0_11, hb_0_12, hb_1_0, hb_1_1, hb_1_2, hb_1_3, hb_1_4, hb_1_5, hb_1_6,
-            hb_1_7, hb_1_8, hb_1_9, hb_1_10, hb_1_11, hb_1_12, hb_2_0, hb_2_1, hb_2_2, hb_2_3,
-            hb_2_4, hb_2_5, hb_2_6, hb_2_7, hb_2_8, hb_2_9, hb_2_10, hb_2_11, hb_2_12, hb_3_0,
-            hb_3_1, hb_3_2, hb_3_3, hb_3_4, hb_3_5, hb_3_6, hb_3_7, hb_3_8, hb_3_9, hb_3_10,
-            hb_3_11, hb_3_12, hb_4_0, hb_4_1, hb_4_2, hb_4_3, hb_4_4, hb_4_5, hb_4_6, hb_4_7,
-            hb_4_8, hb_4_9, hb_4_10, hb_4_11, hb_4_12, hb_5_0, hb_5_1, hb_5_2, hb_5_3, hb_5_4,
-            hb_5_5, hb_5_6, hb_5_7, hb_5_8, hb_5_9, hb_5_10, hb_5_11, hb_5_12, hb_6_0, hb_6_1,
-            hb_6_2, hb_6_3, hb_6_4, hb_6_5, hb_6_6, hb_6_7, hb_6_8, hb_6_9, hb_6_10, hb_6_11,
-            hb_6_12, hb_7_0, hb_7_1, hb_7_2, hb_7_3, hb_7_4, hb_7_5, hb_7_6, hb_7_7, hb_7_8,
-            hb_7_9, hb_7_10, hb_7_11, hb_7_12, hb_8_0, hb_8_1, hb_8_2, hb_8_3, hb_8_4, hb_8_5,
-            hb_8_6, hb_8_7, hb_8_8, hb_8_9, hb_8_10, hb_8_11, hb_8_12, hb_9_0, hb_9_1, hb_9_2,
-            hb_9_3, hb_9_4, hb_9_5, hb_9_6, hb_9_7, hb_9_8, hb_9_9, hb_9_10, hb_9_11, hb_9_12,
-            hb_10_0, hb_10_1, hb_10_2, hb_10_3, hb_10_4, hb_10_5, hb_10_6, hb_10_7, hb_10_8,
-            hb_10_9, hb_10_10, hb_10_11, hb_10_12, hb_11_0, hb_11_1, hb_11_2, hb_11_3, hb_11_4,
-            hb_11_5, hb_11_6, hb_11_7, hb_11_8, hb_11_9, hb_11_10, hb_11_11, hb_11_12, hb_12_0,
-            hb_12_1, hb_12_2, hb_12_3, hb_12_4, hb_12_5, hb_12_6, hb_12_7, hb_12_8, hb_12_9,
-            hb_12_10, hb_12_11, hb_12_12]
+  have hp_pos : 0 < p := by linarith
+  let t : ℝ := p * y
+  have ht0 : 0 ≤ t := by dsimp [t]; positivity
+  have ht1 : t ≤ 22 / 35 := by
+    dsimp [t]
+    nlinarith
+  let s : ℝ := t ^ 2
+  have hs0 : 0 ≤ s := sq_nonneg t
+  have hs1 : s ≤ 2 / 5 := by
+    dsimp [s]
+    nlinarith
+  have hrewrite :
+      5 * p ^ 12 * y ^ 12 - 180 * p ^ 10 * y ^ 10 +
+        1880 * p ^ 8 * y ^ 8 - 160 * p ^ 8 * y ^ 6 +
+        160 * p ^ 8 * y ^ 5 - 7552 * p ^ 6 * y ^ 6 -
+        384 * p ^ 6 * y ^ 5 + 2048 * p ^ 6 * y ^ 4 -
+        2144 * p ^ 6 * y ^ 3 + 6720 * p ^ 4 * y ^ 4 +
+        7680 * p ^ 4 * y ^ 3 - 5760 * p ^ 4 * y ^ 2 +
+        7680 * p ^ 4 * y + 34560 * p ^ 2 * y ^ 2 -
+        46080 * p ^ 2 * y - 11520 * p ^ 2 + 69120 =
+      (5 * s ^ 6 - 180 * s ^ 5 + 1880 * s ^ 4 - 8992 * s ^ 3 +
+          25152 * s ^ 2 - 17280 * s - 34560) +
+        p * (t * (1056 * s ^ 2 - 11616 * s + 23040)) +
+        (p ^ 2 - 9) * (-11520 + (-160 * s ^ 3 + 2048 * s ^ 2 - 5760 * s) +
+          p * (t * (160 * s ^ 2 - 2144 * s + 7680))) := by
+    dsimp [s, t]
+    ring
+  have hG_part1 :
+      5 * s ^ 6 - 180 * s ^ 5 + 1880 * s ^ 4 - 8992 * s ^ 3 +
+        25152 * s ^ 2 - 17280 * s - 34560 ≤ -7219 * s - 34560 := by
+    have h1 : 5 * s ^ 6 - 180 * s ^ 5 ≤ 0 := by
+      have : s ^ 5 * (5 * s - 180) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
+      linarith
+    have h2 : 1880 * s ^ 4 - 8992 * s ^ 3 ≤ 0 := by
+      have : s ^ 3 * (1880 * s - 8992) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
+      linarith
+    have h3 : 25152 * s ^ 2 ≤ 10061 * s := by
+      have : s * (25152 * s - 10061) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos hs0 (by linarith)
+      linarith
+    linarith
+  have hC_nonneg : 0 ≤ 1056 * s ^ 2 - 11616 * s + 23040 := by
+    nlinarith [sq_nonneg s]
+  have hC_upper : 1056 * s ^ 2 - 11616 * s + 23040 ≤ 23040 - 11193 * s := by
+    have : s * (1056 * s - 423) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos hs0 (by linarith)
+    linarith
+  have hG_part2 :
+      p * (t * (1056 * s ^ 2 - 11616 * s + 23040)) ≤
+        (22 / 7 : ℝ) * (t * (23040 - 11193 * s)) := by
+    have htC : 0 ≤ t * (1056 * s ^ 2 - 11616 * s + 23040) :=
+      mul_nonneg ht0 hC_nonneg
+    calc
+      p * (t * (1056 * s ^ 2 - 11616 * s + 23040))
+          ≤ (22 / 7 : ℝ) * (t * (1056 * s ^ 2 - 11616 * s + 23040)) :=
+            mul_le_mul_of_nonneg_right hp1 htC
+      _ ≤ (22 / 7 : ℝ) * (t * (23040 - 11193 * s)) := by
+            have := mul_le_mul_of_nonneg_left hC_upper ht0
+            nlinarith
+  have hG_end :
+      -7219 * s - 34560 + (22 / 7 : ℝ) * (t * (23040 - 11193 * s)) ≤ -600 := by
+    have hdiff : (22 / 35 - t) *
+        ((22 / 7 : ℝ) * 11193 * (t ^ 2 + (22 / 35) * t + (22 / 35) ^ 2) +
+          7219 * (t + 22 / 35) - (22 / 7 : ℝ) * 23040) ≤ 0 := by
+      have hfac :
+          (22 / 7 : ℝ) * 11193 * (t ^ 2 + (22 / 35) * t + (22 / 35) ^ 2) +
+            7219 * (t + 22 / 35) - (22 / 7 : ℝ) * 23040 ≤ 0 := by
+        nlinarith [sq_nonneg t]
+      exact mul_nonpos_of_nonneg_of_nonpos (by linarith) hfac
+    dsimp [s]
+    nlinarith [hdiff]
+  have hB_upper :
+      -11520 + (-160 * s ^ 3 + 2048 * s ^ 2 - 5760 * s) +
+        p * (t * (160 * s ^ 2 - 2144 * s + 7680)) ≤ 200 := by
+    have hf2 : -160 * s ^ 3 + 2048 * s ^ 2 - 5760 * s ≤ -4940 * s := by
+      have h1 : -160 * s ^ 3 ≤ 0 := by nlinarith [pow_nonneg hs0 3]
+      have h2 : s * (2048 * s - 820) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos hs0 (by linarith)
+      linarith
+    have hf3_nn : 0 ≤ 160 * s ^ 2 - 2144 * s + 7680 := by
+      nlinarith [sq_nonneg s]
+    have hf3_up : 160 * s ^ 2 - 2144 * s + 7680 ≤ 7680 - 2080 * s := by
+      have : s * (160 * s - 64) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos hs0 (by linarith)
+      linarith
+    have hpt :
+        p * (t * (160 * s ^ 2 - 2144 * s + 7680)) ≤
+          (22 / 7 : ℝ) * (t * (7680 - 2080 * s)) := by
+      have ht3 : 0 ≤ t * (160 * s ^ 2 - 2144 * s + 7680) :=
+        mul_nonneg ht0 hf3_nn
+      calc
+        p * (t * (160 * s ^ 2 - 2144 * s + 7680))
+            ≤ (22 / 7 : ℝ) * (t * (160 * s ^ 2 - 2144 * s + 7680)) :=
+              mul_le_mul_of_nonneg_right hp1 ht3
+        _ ≤ (22 / 7 : ℝ) * (t * (7680 - 2080 * s)) := by
+              have := mul_le_mul_of_nonneg_left hf3_up ht0
+              nlinarith
+    have hB_end :
+        -11520 - 4940 * s + (22 / 7 : ℝ) * (t * (7680 - 2080 * s)) ≤ 200 := by
+      have hdiff : (22 / 35 - t) *
+          ((22 / 7 : ℝ) * 2080 * (t ^ 2 + (22 / 35) * t + (22 / 35) ^ 2) +
+            4940 * (t + 22 / 35) - (22 / 7 : ℝ) * 7680) ≤ 0 := by
+        have hfac :
+            (22 / 7 : ℝ) * 2080 * (t ^ 2 + (22 / 35) * t + (22 / 35) ^ 2) +
+              4940 * (t + 22 / 35) - (22 / 7 : ℝ) * 7680 ≤ 0 := by
+          nlinarith [sq_nonneg t]
+        exact mul_nonpos_of_nonneg_of_nonpos (by linarith) hfac
+      dsimp [s]
+      nlinarith [hdiff]
+    linarith
+  have hp2_0 : 0 ≤ p ^ 2 - 9 := by nlinarith
+  have hp2_1 : p ^ 2 - 9 ≤ 1 := by nlinarith
+  have hB_term :
+      (p ^ 2 - 9) * (-11520 + (-160 * s ^ 3 + 2048 * s ^ 2 - 5760 * s) +
+        p * (t * (160 * s ^ 2 - 2144 * s + 7680))) ≤ 200 := by
+    calc
+      (p ^ 2 - 9) * (-11520 + (-160 * s ^ 3 + 2048 * s ^ 2 - 5760 * s) +
+          p * (t * (160 * s ^ 2 - 2144 * s + 7680)))
+          ≤ (p ^ 2 - 9) * 200 := mul_le_mul_of_nonneg_left hB_upper hp2_0
+      _ ≤ 1 * 200 := mul_le_mul_of_nonneg_right hp2_1 (by norm_num)
+      _ = 200 := by norm_num
+  have hnum_neg :
+      5 * p ^ 12 * y ^ 12 - 180 * p ^ 10 * y ^ 10 +
+        1880 * p ^ 8 * y ^ 8 - 160 * p ^ 8 * y ^ 6 +
+        160 * p ^ 8 * y ^ 5 - 7552 * p ^ 6 * y ^ 6 -
+        384 * p ^ 6 * y ^ 5 + 2048 * p ^ 6 * y ^ 4 -
+        2144 * p ^ 6 * y ^ 3 + 6720 * p ^ 4 * y ^ 4 +
+        7680 * p ^ 4 * y ^ 3 - 5760 * p ^ 4 * y ^ 2 +
+        7680 * p ^ 4 * y + 34560 * p ^ 2 * y ^ 2 -
+        46080 * p ^ 2 * y - 11520 * p ^ 2 + 69120 < 0 := by
+    linarith [hrewrite, hG_part1, hG_part2, hG_end, hB_term]
+  exact div_neg_of_neg_of_pos hnum_neg (by norm_num)
 
 /-- `C_N²` as a function of the angle `x = π/(d+1)`. -/
 private noncomputable def coherenceSqAngle (x : ℝ) : ℝ :=
@@ -392,7 +302,23 @@ private lemma hasDerivAt_coherenceSqAngle {x : ℝ}
   rw [hsin]
   ring
 
-set_option maxHeartbeats 1000000 in
+private lemma taylor_rem_eq {x p : ℝ} (hx : x ≠ 0) (hp : p ≠ 0) :
+    p * ((-2 * p ^ 2 / x ^ 3 + 2 * p / x ^ 2 + 8 / p) *
+        ((x - x ^ 3 / 6) ^ 2 * (1 - x ^ 2 / 2)) +
+      2 * (p ^ 2 / x ^ 2 - 2 * p / x - 4 + 8 * x / p) *
+        (x - x ^ 3 / 6 + x ^ 5 / 120) +
+      12 / p * (1 - x ^ 2 / 2 + x ^ 4 / 24) ^ 3) =
+    (5 * p ^ 12 * (x / p) ^ 12 - 180 * p ^ 10 * (x / p) ^ 10 +
+      1880 * p ^ 8 * (x / p) ^ 8 - 160 * p ^ 8 * (x / p) ^ 6 +
+      160 * p ^ 8 * (x / p) ^ 5 - 7552 * p ^ 6 * (x / p) ^ 6 -
+      384 * p ^ 6 * (x / p) ^ 5 + 2048 * p ^ 6 * (x / p) ^ 4 -
+      2144 * p ^ 6 * (x / p) ^ 3 + 6720 * p ^ 4 * (x / p) ^ 4 +
+      7680 * p ^ 4 * (x / p) ^ 3 - 5760 * p ^ 4 * (x / p) ^ 2 +
+      7680 * p ^ 4 * (x / p) + 34560 * p ^ 2 * (x / p) ^ 2 -
+      46080 * p ^ 2 * (x / p) - 11520 * p ^ 2 + 69120) / 5760 := by
+  field_simp [hx, hp]
+  ring
+
 private lemma deriv_coherenceSqAngle_neg {x : ℝ}
     (hx0 : 0 < x) (hx5 : x ≤ Real.pi / 5) :
     deriv coherenceSqAngle x < 0 := by
@@ -489,15 +415,16 @@ private lemma deriv_coherenceSqAngle_neg {x : ℝ}
           7680 * Real.pi ^ 4 * y + 34560 * Real.pi ^ 2 * y ^ 2 -
           46080 * Real.pi ^ 2 * y - 11520 * Real.pi ^ 2 + 69120) / 5760 := by
       dsimp [qp, q, sl, su, cl, cu, y]
-      field_simp [hx0.ne', Real.pi_ne_zero]
-      ring
+      exact taylor_rem_eq hx0.ne' Real.pi_ne_zero
     rw [← heq] at hpoly
-    nlinarith [hpoly, Real.pi_pos]
+    by_contra h
+    push Not at h
+    linarith [mul_nonneg Real.pi_pos.le h]
   have hnum := hupper.trans_lt hrem
   rw [(hasDerivAt_coherenceSqAngle hx0.ne' hcospos.ne').deriv]
   dsimp [qp, q] at hnum ⊢
   apply div_neg_of_neg_of_pos _ (by positivity)
-  nlinarith [hnum]
+  linarith [hnum]
 
 private lemma coherenceSqAngle_strictAntiOn :
     StrictAntiOn coherenceSqAngle (Set.Ioc 0 (Real.pi / 5)) := by
