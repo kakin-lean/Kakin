@@ -52,3 +52,7 @@ public import Kakin.Combinatorics.SimpleGraph.AdjMatrix.ColoringSign
 public import Kakin.Combinatorics.SimpleGraph.AdjMatrix.ColoringSignGap
 public import Kakin.QuantumMechanics.CramerRao
 public import Kakin.Geometry.Manifold.Lorentzian.CosmologicalConstantBits
+public import Kakin.QuantumMechanics.MandelstamTamm1945
+public import Kakin.QuantumMechanics.Penrose1996_SpeedLimit
+public import Kakin.NRS3Rovelli.AreaSpectrum
+public import Kakin.NRS3Rovelli.PunctureEntropy
