@@ -535,7 +535,6 @@ theorem one_sub_thr_eq (d : ℕ) (hd : 2 ≤ d) :
   congr 1
   ring
 
-set_option maxHeartbeats 800000 in
 theorem one_lt_CoherenceConstantSq_of_six_le (d : ℕ) (hd : 6 ≤ d) : 1 < CoherenceConstantSq d := by
   have hd2 : 2 ≤ d := by omega
   set N := (d : ℝ) + 1
