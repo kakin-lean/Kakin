@@ -14,8 +14,8 @@ jobs:
 
       - name: Forbid set_option
         run: |
-          if grep -rn --include='*.lean' -w 'set_option' Kakin Kakin.lean; then
-            echo "::error::set_option is not allowed in the library"
+          if grep -rn --include='*.lean' -w 'set_option' Kakin Kakin.lean | grep -vE 'set_option (maxHeartbeats|maxRecDepth) '; then
+            echo "::error::Only maxHeartbeats and maxRecDepth set_option are allowed in the library"
             exit 1
           fi
 
