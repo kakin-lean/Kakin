@@ -68,3 +68,4 @@ public import Kakin.NRS3QuantumInformation.GolabGate
 public import Kakin.NRS3QuantumInformation.Golab.Hexagon
 public import Kakin.NRS3QuantumInformation.Golab.OrbitStability
 public import Kakin.NRS3QuantumInformation.HorizonCost
+public import Kakin.AntiGodelCompleteness
