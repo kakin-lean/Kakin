@@ -49,3 +49,4 @@ public import Kakin.Analysis.SpecialFunctions.Trigonometric.SphereCurvature
 public import Kakin.Geometry.Manifold.Lorentzian.EinsteinCouplingFromBit
 public import Kakin.Geometry.Manifold.Lorentzian.HorizonBitEnergy
 public import Kakin.Combinatorics.SimpleGraph.AdjMatrix.ColoringSign
+public import Kakin.Combinatorics.SimpleGraph.AdjMatrix.ColoringSignGap
