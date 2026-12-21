@@ -5,7 +5,7 @@ Authors: Eduardo Nava Hernandez
 -/
 module
 
-public import Kakin.NavaRobertsonIndependent.Mathematics.D9_Monotonicity
+public import Kakin.NRS3Independent.D9_Monotonicity
 
 /-!
 # Monotonicity (re-export)

@@ -14,7 +14,7 @@ verificadas aquí: esto es autoría de archivos, completa y sin omisiones.
 | Trigonometric/SphereCurvature.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |
 | Trigonometric/CosmologicalConstantBits.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |
 | Trigonometric/LatticeTotalGap.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |
-| Lorentzian/PuenteACDMClosing.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |
+| Relativity/Lorentzian/NRS3ACDMClosing.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |
 | AdjMatrix/CubeModes.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |
 | Lorentzian/EinsteinCouplingFromBit.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |
 | Lorentzian/SoftCouplingPlanck.lean | Eduardo Nava-Hernández, The Tau Ceti contributors |

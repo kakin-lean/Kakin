@@ -5,7 +5,7 @@ Authors: Eduardo Nava Hernandez
 -/
 module
 
-public import Kakin.NavaRobertsonIndependent.Mathematics.D8_Szego
+public import Kakin.NRS3Independent.D8_Szego
 
 /-!
 # Szego (re-export)
