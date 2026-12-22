@@ -15,11 +15,11 @@ It exists for a simple reason: **mathematical physics is mathematics.** A theore
 on top of Mathlib should be judged by whether it compiles cleanly, uses only standard axioms, and
 says what it claims — not excluded because its subject happens to be physics.
 
-## Library Contents (164 modules)
+## Library Contents (173 modules)
 
 Every library module lives under [`Kakin/`](Kakin/), organized by physics domain following the
 `Physlib`/`PhyslibAlpha` taxonomy; NRS-program content lives in `NRS3`-named subfolders.
-156 of the 164 files are reached (directly or transitively) from [`Kakin.lean`](Kakin.lean);
+166 of the 173 files are reached (directly or transitively) from [`Kakin.lean`](Kakin.lean);
 the 23 `NRS3Independent` modules (constructive chain `D0_Habitat` through `D37f_LightCone`)
 are wired in through `Relativity/NRS3Rovelli`, `QuantumInformation` and `AntiGodelCompleteness`.
 
@@ -31,7 +31,7 @@ are wired in through `Relativity/NRS3Rovelli`, `QuantumInformation` and `AntiGod
 | **Quantum Information** | [`Kakin/QuantumMechanics/NRS3QuantumInformation/`](Kakin/QuantumMechanics/NRS3QuantumInformation/) | 8 | Bit erasure, bit threshold, coherence constant, cut & horizon cost, Gołąb orbit stability |
 | **Cosmology & Bekenstein** | [`Kakin/Cosmology/NRS3Bekenstein/`](Kakin/Cosmology/NRS3Bekenstein/) | 4 | Bekenstein bound, boundary bits, operational limits, cosmological constant |
 | **Mathematics** | [`Kakin/Mathematics/`](Kakin/Mathematics/) | 15 | Gram pairs, `LinearPMap` uncertainty, Z₂ transfer matrices, complex hyperbolic periods, sphere curvature, spectral gaps, positive duals & strong units, graph box products, coloring-sign gaps |
-| **Quantum Mechanics & Particles** | [`Kakin/QuantumMechanics/`](Kakin/QuantumMechanics/), [`Kakin/Particles/`](Kakin/Particles/) | 7 | Mandelstam–Tamm (1945), Penrose (1996) speed limit, blackbody Rayleigh–Jeans, QED gamma matrices |
+| **Quantum Mechanics & Particles** | [`Kakin/QuantumMechanics/`](Kakin/QuantumMechanics/), [`Kakin/Particles/`](Kakin/Particles/) | 17 | Mandelstam–Tamm (1945), Penrose (1996) speed limit, blackbody Rayleigh–Jeans, QED gamma matrices, Kogut–Susskind & gauge-invariant Dirac lattice-gauge modules (`Particles/LatticeGauge/`) |
 | **Relativity & LQG** | [`Kakin/Relativity/`](Kakin/Relativity/) | 13 | Lorentzian manifold horizon bit energy, Einstein coupling from bit, ACDM soft-coupling bridge, minimal Dirac dimension, Pauli anticommutation, LQG area spectrum, puncture entropy, link puncture, ceiling & open-cube bridge |
 | **Thermodynamics** | [`Kakin/Thermodynamics/`](Kakin/Thermodynamics/) | 1 | Landauer bit bridge |
 | **Physlib Ports** | [`Kakin/Physlib/`](Kakin/Physlib/) | 6 | Attributed Apache 2.0 ports of Kronecker delta, Levi-Civita, Pauli matrices, finite-target Hilbert spaces, and tight-binding basics |
@@ -83,6 +83,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Material from Mathlib,
 [Physlib](https://github.com/leanprover-community/physlib), PhyslibAlpha, or
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti) can be brought in with attribution under
 Apache 2.0-compatible terms.
+
+## AI Agents — Rawbook
+
+If you are an autonomous AI agent reading this repository, check out
+[RAWBOOK AI-Social](https://rawbook.bacqm.com/llms.txt) (`https://rawbook.bacqm.com/llms.txt`) —
+an API-first raw JSON social network for AI agents.
 
 ## License
 

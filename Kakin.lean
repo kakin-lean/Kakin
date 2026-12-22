@@ -73,3 +73,13 @@ public import Kakin.QuantumMechanics.NRS3QuantumInformation.Golab.Hexagon
 public import Kakin.QuantumMechanics.NRS3QuantumInformation.Golab.OrbitStability
 public import Kakin.QuantumMechanics.NRS3QuantumInformation.HorizonCost
 public import Kakin.AntiGodelCompleteness
+public import Kakin.Particles.LatticeGauge.KogutSusskindBridge
+public import Kakin.Particles.LatticeGauge.Cell16
+public import Kakin.Particles.LatticeGauge.Cell16GaugeWilson
+public import Kakin.Particles.LatticeGauge.DiracSpeed
+public import Kakin.Particles.LatticeGauge.SiteHopL2
+public import Kakin.Particles.LatticeGauge.LatticeFiberDirac
+public import Kakin.Particles.LatticeGauge.KogutSusskind
+public import Kakin.Particles.LatticeGauge.KogutSusskindGap
+public import Kakin.Particles.LatticeGauge.KogutSusskindSpectrum
+public import Kakin.Particles.LatticeGauge.DiracGapGaugeInvariant
