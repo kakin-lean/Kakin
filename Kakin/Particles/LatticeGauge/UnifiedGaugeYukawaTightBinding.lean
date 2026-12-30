@@ -2102,4 +2102,99 @@ theorem unified_wilson_area_law_d4_master_theorem
     ⟨hΔpos, hTB_iff, ⟨he_ne, hp_ne, hgap_w⟩, hKS_spec, hCH_symm, hCM_gap, hDirac⟩,
     KogutSusskindBridge.kogut_susskind_spectral_gap_bridge ks L hL σ hσ_pos R hRpos proj⟩
 
+/-! ## 7. Desenrollado ℝ³ × L¹ ≃ ℝ⁴ con a = L: identificación N = N_d y límites UV/IR -/
+
+/-- Sitios dimensionales: el número de sitios de la cadena queda fijado por la dimensión
+d del espacio (ejes x, y, z, d). Es identificación del dato de entrada, no hipótesis:
+`dimSites 4 = 4`. -/
+def dimSites (d : ℕ) : ℕ := Fintype.card (Fin d)
+
+theorem dimSites_four : dimSites 4 = 4 := by simp [dimSites]
+
+/-- Equivalencia lineal explícita ℝ³ × ℝ ≃ₗ[ℝ] Spacetime: el cuarto eje es L¹.
+Es álgebra lineal finita; no usa ningún objeto S¹ (no existe ninguno en este archivo). -/
+def prod3R_linearEquiv_spacetime :
+    ((EuclideanSpace ℝ (Fin 3)) × ℝ) ≃ₗ[ℝ] KogutSusskindBridge.Spacetime where
+  toFun := fun p => WithLp.toLp 2 (fun i : Fin 4 =>
+    if h : i.val < 3 then WithLp.ofLp p.1 ⟨i.val, h⟩ else p.2)
+  map_add' := by
+    intro a b
+    ext i
+    by_cases h : i.val < 3 <;> simp [h]
+  map_smul' := by
+    intro c a
+    ext i
+    by_cases h : i.val < 3 <;> simp [h]
+  invFun := fun q => (WithLp.toLp 2 (fun j : Fin 3 =>
+    WithLp.ofLp q (Fin.castSucc j)), WithLp.ofLp q (Fin.last 3))
+  left_inv := by
+    intro p
+    refine Prod.ext ?_ ?_
+    · ext j
+      simp [j.isLt]
+    · simp
+  right_inv := by
+    intro q
+    ext i
+    by_cases h : i.val < 3
+    · have hj : Fin.castSucc ⟨i.val, h⟩ = i := Fin.ext rfl
+      simp [h]
+    · have hi3 : i.val = 3 := by omega
+      have hi : i = Fin.last 3 := Fin.ext (by rw [Fin.val_last]; exact hi3)
+      subst hi
+      simp
+
+/-- Homeomorfismo ℝ³ × L¹ ≃ₜ Spacetime: la equivalencia lineal es continua en ambas
+direcciones por dimensión finita. -/
+def prod3R_homeomorph_spacetime :
+    (((EuclideanSpace ℝ (Fin 3)) × ℝ) ≃ₜ KogutSusskindBridge.Spacetime) :=
+  { prod3R_linearEquiv_spacetime.toEquiv with
+    continuous_toFun :=
+      prod3R_linearEquiv_spacetime.toLinearMap.continuous_of_finiteDimensional
+    continuous_invFun :=
+      prod3R_linearEquiv_spacetime.symm.toLinearMap.continuous_of_finiteDimensional }
+
+/-- Límite IR honesto: con la definición actual de `KogutSusskindBridge.transverseFloor`,
+el piso colapsa `→ 0` cuando `L → ∞`. La brecha unificada NO sobrevive a volumen infinito
+sin hipótesis adicionales (cota uniforme en `|R|` / límite termodinámico). -/
+theorem transverseFloor_tendsto_zero_atTop :
+    Filter.Tendsto KogutSusskindBridge.transverseFloor Filter.atTop (nhds 0) := by
+  have hinv : Filter.Tendsto (fun L : ℝ => L⁻¹) Filter.atTop (nhds 0) :=
+    tendsto_inv_atTop_zero
+  have hsq : Filter.Tendsto (fun L : ℝ => L⁻¹ * L⁻¹) Filter.atTop (nhds (0 * 0)) :=
+    hinv.mul hinv
+  have heq : (fun L : ℝ => KogutSusskindBridge.massSq 4 / L ^ 2)
+      = fun L => KogutSusskindBridge.massSq 4 * (L⁻¹ * L⁻¹) := by
+    funext L
+    rw [div_eq_mul_inv, ← inv_pow, pow_two]
+  have hlim : Filter.Tendsto (fun L : ℝ => KogutSusskindBridge.massSq 4 / L ^ 2)
+      Filter.atTop (nhds (KogutSusskindBridge.massSq 4 * (0 * 0))) := by
+    rw [heq]
+    exact tendsto_const_nhds.mul hsq
+  have hmin : Filter.Tendsto
+      (fun L : ℝ => min (1 / 4) (KogutSusskindBridge.massSq 4 / L ^ 2))
+      Filter.atTop (nhds (min (1 / 4) (KogutSusskindBridge.massSq 4 * (0 * 0)))) :=
+    tendsto_const_nhds.min hlim
+  have hsqrt := (Real.continuous_sqrt.tendsto _).comp hmin
+  have h0 : KogutSusskindBridge.massSq 4 * (0 * 0) = 0 := by ring
+  rw [h0, min_eq_right (by norm_num : (0 : ℝ) ≤ 1 / 4), Real.sqrt_zero] at hsqrt
+  exact hsqrt
+
+/-- Desenrollado maestro con a = L: homeomorfismo ℝ³ × L¹ ≃ Spacetime, identificación
+`T.N = card Axis` (esto es `N = N_d`), masa `1/9` independiente de `L`, y el límite IR.
+Lo que NO se afirma: ni ley de área con S¹, ni brecha a volumen infinito
+(ver `transverseFloor_tendsto_zero_atTop` y la hipótesis `hsmall` de `spectral_gap`,
+que se rompe en cajas grandes a acoplamientos fijos). -/
+theorem unwrap_a_eq_L_master (T : TightBindingChain) (hN : T.N = dimSites 4) (L : ℝ)
+    (hL : 0 < L) :
+    (Nonempty ((((EuclideanSpace ℝ (Fin 3)) × ℝ) ≃ₜ KogutSusskindBridge.Spacetime)))
+    ∧ T.N = Fintype.card KogutSusskindBridge.Axis
+    ∧ KogutSusskindBridge.massSq 4 = 1 / 9
+    ∧ 0 < KogutSusskindBridge.transverseFloor L
+    ∧ Filter.Tendsto KogutSusskindBridge.transverseFloor Filter.atTop (nhds 0) := by
+  refine ⟨⟨prod3R_homeomorph_spacetime⟩, ?_, KogutSusskindBridge.massSq_four,
+    KogutSusskindBridge.transverseFloor_pos L hL, transverseFloor_tendsto_zero_atTop⟩
+  have hcard : Fintype.card KogutSusskindBridge.Axis = 4 := Fintype.card_fin 4
+  rw [hN, dimSites_four, hcard]
+
 end UnifiedGaugeYukawaTightBinding
