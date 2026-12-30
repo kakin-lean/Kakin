@@ -86,3 +86,5 @@ public import Kakin.Particles.LatticeGauge.DiracGapGaugeInvariant
 public import Kakin.Particles.LatticeGauge.NS3ToStaggeredGap4
 public import Kakin.Particles.LatticeGauge.SquatterManUnifiedChain
 public import Kakin.Particles.LatticeGauge.Deletron
+public import Kakin.Particles.LatticeGauge.Z2WilsonAreaLaw
+public import Kakin.Particles.LatticeGauge.UnifiedGaugeYukawaTightBinding
