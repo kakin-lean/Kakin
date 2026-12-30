@@ -2102,4 +2102,126 @@ theorem unified_wilson_area_law_d4_master_theorem
     ⟨hΔpos, hTB_iff, ⟨he_ne, hp_ne, hgap_w⟩, hKS_spec, hCH_symm, hCM_gap, hDirac⟩,
     KogutSusskindBridge.kogut_susskind_spectral_gap_bridge ks L hL σ hσ_pos R hRpos proj⟩
 
+/-! ### 6.5 Cascada `d = 2 → d = 3 → d = 4` y suma `ℝ³ + L¹ = ℝ⁴` continuo infinito bajo `a = L` -/
+
+/-- Espacio espacial continuo tridimensional `ℝ³`. -/
+abbrev R3 := EuclideanSpace ℝ (Fin 3)
+
+/-- Cuarto eje continuo `L¹ = ℝ` obtenido al abrir el círculo `S¹` bajo la identificación
+`a = L`. -/
+abbrev L1 := ℝ
+
+/-- Equivalencia lineal explícita `ℝ³ × L¹ ≃ₗ[ℝ] ℝ⁴` que suma el cuarto eje `L¹` al espacio
+`ℝ³` para obtener `KogutSusskindBridge.Spacetime = EuclideanSpace ℝ (Fin 4)`. -/
+noncomputable def r3AddL1EquivR4 : (R3 × L1) ≃ₗ[ℝ] KogutSusskindBridge.Spacetime where
+  toFun xt := WithLp.toLp 2 (fun i : Fin 4 =>
+    match i with
+    | ⟨0, _⟩ => (xt.1 : Fin 3 → ℝ) 0
+    | ⟨1, _⟩ => (xt.1 : Fin 3 → ℝ) 1
+    | ⟨2, _⟩ => (xt.1 : Fin 3 → ℝ) 2
+    | ⟨3, _⟩ => xt.2)
+  invFun p :=
+    (WithLp.toLp 2 (fun j : Fin 3 =>
+      match j with
+      | ⟨0, _⟩ => (p : Fin 4 → ℝ) 0
+      | ⟨1, _⟩ => (p : Fin 4 → ℝ) 1
+      | ⟨2, _⟩ => (p : Fin 4 → ℝ) 2),
+     (p : Fin 4 → ℝ) 3)
+  map_add' x y := by
+    ext i
+    fin_cases i <;> rfl
+  map_smul' c x := by
+    ext i
+    fin_cases i <;> rfl
+  left_inv xt := by
+    ext i
+    · fin_cases i <;> rfl
+    · rfl
+  right_inv p := by
+    ext i
+    fin_cases i <;> rfl
+
+/-- Homeomorfismo explícito `ℝ³ × L¹ ≃ₜ ℝ⁴`: la suma de `ℝ³` con el cuarto eje `L¹ = ℝ`
+reproduce exactamente la topología continua de `Spacetime = ℝ⁴`. -/
+noncomputable def r3AddL1HomeoR4 : (R3 × L1) ≃ₜ KogutSusskindBridge.Spacetime :=
+  r3AddL1EquivR4.toContinuousLinearEquiv.toHomeomorph
+
+theorem r3AddL1EquivR4_time (x : R3) (t : L1) :
+    KogutSusskindBridge.time (r3AddL1EquivR4 (x, t)) = t := rfl
+
+theorem r3AddL1EquivR4_spatialNormSq (x : R3) (t : L1) :
+    KogutSusskindBridge.spatialNormSq (r3AddL1EquivR4 (x, t)) =
+      ((x : Fin 3 → ℝ) 0) ^ 2 + ((x : Fin 3 → ℝ) 1) ^ 2 + ((x : Fin 3 → ℝ) 2) ^ 2 := rfl
+
+/-- **Cascada `d = 2 → d = 3 → d = 4` y `ℝ³ + L¹ = ℝ⁴` continuo infinito bajo `a = L`:**
+1. En `d = 2` y `d = 3`, el defecto de saturación se anula (`defectGram 2 = 0`, `defectGram 3 = 0`,
+   `dimQuantum 2 = 0`, `dimQuantum 3 = 0`): son los límites de saturación `C_N = 1`.
+2. Al pasar a `d = 4` (el cuarto `Ad`, mínimo entero `≥ 2` con defecto positivo y mínimo tamaño de
+   Clifford de Dirac), se abre `defectGram 4 > 0`, `dimQuantum 4 > 0` y `massSq 4 = 1 / 9 > 0`.
+3. La suma `ℝ³ × L¹` (donde `S¹` se abre en el cuarto eje continuo `L¹ = ℝ` con `a = L`) es
+   linealmente equivalente y homeomorfa a `Spacetime = ℝ⁴` continuo infinito (`Infinite`,
+   `ConnectedSpace`, `PathConnectedSpace`, `finrank ℝ = 4`), invariante bajo `L • ·`.
+4. Para **todo** `a = L > 0` (al irse `L` hacia el régimen continuo infinito o en el límite UV
+   `L → 0⁺`), el cuanto dimensional `T.dimQuantum = dimQuantum 4 > 0`, `σ > 0`, `glueballGap σ R > 0`
+   (uniforme en cualquier caja `A × B × C`) y `kogutSusskindGap ks > 0` permanecen intactos, y
+   `HasSpectralMassGap (coupledSpectralMeasure ks L σ R proj) (totalUnifiedGap ks L σ R)` se
+   sostiene en `ℝ⁴` continuo infinito. -/
+theorem d2_d3_to_d4_R3_plus_L1_eq_R4_continuum
+    {H_qft : Type*} [NormedAddCommGroup H_qft] [InnerProductSpace ℂ H_qft]
+    (ks : KogutSusskindBridge.KogutSusskindParams)
+    (T : TightBindingChain) (htT : T.t ≠ 0) (hTN4 : T.N = 4)
+    {L β t' : ℝ} (hL : 0 < L) (haL : T.a = L) (hβ : 0 < β) (htt' : Real.tanh β < t')
+    (R : ℕ) (hRpos : 0 < R)
+    (proj : { s : Set KogutSusskindBridge.Spacetime //
+        s ⊆ KogutSusskindBridge.coupledPhysicalSpectrum ks L
+          (KogutSusskindBridge.stringTension (Real.tanh β) t') R } → (H_qft →L[ℂ] H_qft)) :
+    let σ := KogutSusskindBridge.stringTension (Real.tanh β) t'
+    -- 1. Cascada d = 2 -> d = 3 (saturación) -> d = 4 (cuarto Ad abierto)
+    ((GramStep.defectGram 2 = 0 ∧ GramStep.defectGram 3 = 0 ∧
+        DimensionalQuantum.dimQuantum 2 = 0 ∧ DimensionalQuantum.dimQuantum 3 = 0) ∧
+      (0 < GramStep.defectGram 4 ∧ 0 < DimensionalQuantum.dimQuantum 4 ∧
+        KogutSusskindBridge.massSq 4 = 1 / 9 ∧
+        IsLeast (Set.ofPred fun d : ℕ => 2 ≤ d ∧ 0 < GramStep.defectGram d) 4)) ∧
+    -- 2. Suma geométrica exacta ℝ³ + L¹ = ℝ⁴ continuo infinito
+    (Nonempty ((R3 × L1) ≃ₗ[ℝ] KogutSusskindBridge.Spacetime) ∧
+      Nonempty ((R3 × L1) ≃ₜ KogutSusskindBridge.Spacetime) ∧
+      Infinite R3 ∧ Infinite L1 ∧
+      Infinite KogutSusskindBridge.Spacetime ∧
+      ConnectedSpace KogutSusskindBridge.Spacetime ∧
+      PathConnectedSpace KogutSusskindBridge.Spacetime ∧
+      Module.finrank ℝ KogutSusskindBridge.Spacetime = 4 ∧
+      (∀ (x : R3) (t : L1), KogutSusskindBridge.time (r3AddL1EquivR4 (x, t)) = t)) ∧
+    -- 3. Estabilidad bajo a = L > 0 en todo régimen (incluida escala arbitraria L)
+    (T.a = L ∧
+      T.uncertaintyRatio = Gnomon.CoherenceConstant 4 ∧
+      T.dimQuantum = DimensionalQuantum.dimQuantum 4 ∧
+      0 < T.dimQuantum ∧
+      0 < KogutSusskindBridge.kogutSusskindGap ks ∧
+      0 < σ ∧
+      0 < KogutSusskindBridge.glueballGap σ R ∧
+      Set.range (fun p : KogutSusskindBridge.Spacetime => L • p) = Set.univ ∧
+      (∀ p : KogutSusskindBridge.Spacetime,
+        L • p ∈ KogutSusskindBridge.forwardCone ↔ p ∈ KogutSusskindBridge.forwardCone)) ∧
+    -- 4. Brecha espectral en ℝ⁴ continuo infinito
+    KogutSusskindBridge.HasSpectralMassGap
+      (KogutSusskindBridge.coupledSpectralMeasure ks L σ R proj)
+      (KogutSusskindBridge.totalUnifiedGap ks L σ R) := by
+  intro σ
+  have ht_pos : 0 < Real.tanh β := Z2WilsonAreaLaw.tanh_pos_of_pos hβ
+  have hσ_pos : 0 < σ := KogutSusskindBridge.stringTension_pos ht_pos htt'
+  obtain ⟨-, -, -, ⟨hdef2, hdef3⟩, hleastG, -, -, ⟨hmass4, -, hdef4⟩⟩ :=
+    ad_mathlib_necessary_for_R4
+  obtain ⟨-, hratio, hq, hqpos, -⟩ := tightBinding_d4_scale_invariant T htT hTN4
+  obtain ⟨-, -, hrange, -, hcone, -⟩ := spacetime_scale_invariance hL
+  refine ⟨⟨⟨hdef2, hdef3,
+      (DimensionalQuantum.dimQuantum_eq_zero_iff (d := 2) (by norm_num)).mpr (Or.inl rfl),
+      (DimensionalQuantum.dimQuantum_eq_zero_iff (d := 3) (by norm_num)).mpr (Or.inr rfl)⟩,
+      ⟨hdef4, DimensionalQuantum.dimQuantum_pos le_rfl, hmass4, hleastG⟩⟩,
+    ⟨⟨r3AddL1EquivR4⟩, ⟨r3AddL1HomeoR4⟩, inferInstance, inferInstance,
+      inferInstance, inferInstance, inferInstance, spacetime_finrank_eq_four,
+      r3AddL1EquivR4_time⟩,
+    ⟨haL, hratio, hq, hqpos, KogutSusskindBridge.kogutSusskindGap_pos ks, hσ_pos,
+      KogutSusskindBridge.glueballGap_pos hσ_pos hRpos, hrange, hcone⟩,
+    KogutSusskindBridge.kogut_susskind_spectral_gap_bridge ks L hL σ hσ_pos R hRpos proj⟩
+
 end UnifiedGaugeYukawaTightBinding
