@@ -2224,4 +2224,58 @@ theorem d2_d3_to_d4_R3_plus_L1_eq_R4_continuum
       KogutSusskindBridge.glueballGap_pos hσ_pos hRpos, hrange, hcone⟩,
     KogutSusskindBridge.kogut_susskind_spectral_gap_bridge ks L hL σ hσ_pos R hRpos proj⟩
 
+/-- **Teorema cinemático de `d = 2, 3` saturados a `d ≥ 4` hasta `∞` en `ℝ⁴` continuo infinito
+(sin fibra `S¹` ni hipótesis `0 < L` / `T.a = L`):**
+1. En `d = 2` y `d = 3`, el espacio está saturado (`defectGram 2 = 0`, `defectGram 3 = 0`,
+   `dimQuantum 2 = 0`, `dimQuantum 3 = 0`). Todo ese límite absoluto queda embebido al pasar a `ℝ⁴`.
+2. Para **todo `d ≥ 4`** hasta `∞`, por el defecto intrínseco de la matriz de adyacencia `Ad d` de
+   Mathlib (`(SimpleGraph.pathGraph d).adjMatrix ℂ`), el gaussiano/Gram nunca satura
+   (`0 < defectGram d`, `0 < dimQuantum d`), `1 / 9 = massSq 4 ≤ massSq d < π² / 3 - 3`
+   (cota inferior uniforme independiente de `L`, sin requerir fibra `S¹`), y
+   `[TdOp d, PdOp d] ≠ 0`.
+3. En `ℝ⁴ = ℝ³ × L¹` continuo infinito (`Module.finrank ℝ Spacetime = 4`, `Infinite`,
+   `ConnectedSpace`, `PathConnectedSpace`), para **cualesquiera** operadores/pares conjugados
+   `A, B : E →ₗ[ℂ] E` que no conmutan (`opCommutator A B ≠ 0`), la tensión observable
+   `observableTension A B` es no nula. -/
+theorem d2_d3_saturated_to_d4_inf_kinematic_gap_no_fibre
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (A B : E →ₗ[ℂ] E) (hAB : SpectralExtremal.opCommutator A B ≠ 0) :
+    -- 1. Saturación en d = 2, 3 (C_N = 1, sin gap intrínseco sin fibra)
+    (GramStep.defectGram 2 = 0 ∧ GramStep.defectGram 3 = 0 ∧
+      DimensionalQuantum.dimQuantum 2 = 0 ∧ DimensionalQuantum.dimQuantum 3 = 0) ∧
+    -- 2. Para todo d ≥ 4 hasta ∞: defecto cinemático > 0, cota uniforme ≥ massSq 4 > 0 sin fibra ni L
+    (∀ d : ℕ, 4 ≤ d →
+      TransportPosition.Ad d = (SimpleGraph.pathGraph d).adjMatrix ℂ ∧
+      0 < GramStep.defectGram d ∧
+      0 < DimensionalQuantum.dimQuantum d ∧
+      0 < NS3ToStaggeredGap4.massSq 4 ∧
+      NS3ToStaggeredGap4.massSq 4 ≤ NS3ToStaggeredGap4.massSq d ∧
+      NS3ToStaggeredGap4.massSq d < Real.pi ^ 2 / 3 - 3 ∧
+      SpectralExtremal.opCommutator (TransportPosition.TdOp d) (TransportPosition.PdOp d) ≠ 0) ∧
+    -- 3. ℝ⁴ = ℝ³ × L¹ continuo infinito (sin T.a = L ni 0 < L)
+    (Nonempty ((R3 × L1) ≃ₗ[ℝ] KogutSusskindBridge.Spacetime) ∧
+      Nonempty ((R3 × L1) ≃ₜ KogutSusskindBridge.Spacetime) ∧
+      Infinite KogutSusskindBridge.Spacetime ∧
+      ConnectedSpace KogutSusskindBridge.Spacetime ∧
+      PathConnectedSpace KogutSusskindBridge.Spacetime ∧
+      Module.finrank ℝ KogutSusskindBridge.Spacetime = 4) ∧
+    -- 4. Cualesquiera pares conjugados no conmutantes A, B tienen tensión observable no nula
+    SpectralExtremal.observableTension A B ≠ 0 := by
+  obtain ⟨-, -, -, ⟨hdef2, hdef3⟩, -, -, -, _⟩ := ad_mathlib_necessary_for_R4
+  refine ⟨⟨hdef2, hdef3,
+      (DimensionalQuantum.dimQuantum_eq_zero_iff (d := 2) (by norm_num)).mpr (Or.inl rfl),
+      (DimensionalQuantum.dimQuantum_eq_zero_iff (d := 3) (by norm_num)).mpr (Or.inr rfl)⟩,
+    fun d hd => ?_,
+    ⟨⟨r3AddL1EquivR4⟩, ⟨r3AddL1HomeoR4⟩, inferInstance, inferInstance, inferInstance,
+      spacetime_finrank_eq_four⟩,
+    SpectralExtremal.observableTension_ne_zero A B hAB⟩
+  have hd2 : 2 ≤ d := by omega
+  exact ⟨Ad_eq_mathlib_pathGraph_adjMatrix d,
+    (defectGram_pos_iff hd2).mpr hd,
+    (dimQuantum_pos_iff hd2).mpr hd,
+    NS3ToStaggeredGap4.massSq_four_pos,
+    fibreMassSq_four_le hd,
+    fibreMassSq_lt_szego hd,
+    TransportPosition.commutator_TdOp_PdOp_ne_zero d hd2⟩
+
 end UnifiedGaugeYukawaTightBinding
