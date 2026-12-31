@@ -24,8 +24,8 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # Módulo unificado: Amarre fuerte + Yukawa escalonado + Kogut–Susskind + Puente Gauge–Dirac (`d = 4`)
 
-Este módulo conecta en una sola compilación (sin `sorry`, sin `axiom`, sin `set_option` de
-relajación) los tres sectores formalizados en `Kakin` junto con el puente gauge–Dirac transversal
+Este módulo conecta en una sola compilación (sin `sorry` y sin `axiom`) los tres sectores
+formalizados en `Kakin` junto con el puente gauge–Dirac transversal
 y el análisis explícito de la dependencia dimensional en `d = 4` y del límite `V, L → ∞`:
 
 1. **Sector de amarre fuerte (`TightBindingChain`)**: espectro exacto

@@ -18,7 +18,7 @@ public import Mathlib.Algebra.Order.Ring.Pow
 /-!
 # Ley de área de Wilson uniforme en el volumen y puente espectral de transferencia (`ℤ₂`)
 
-Port puro a Mathlib (`Lean 4.38.0-rc2`, sin `sorry`, sin `axiom`, sin `set_option`) de la cadena
+Port puro a Mathlib (`Lean 4.38.0-rc2`, sin `sorry` y sin `axiom`) de la cadena
 de `YM-By-Perelmans-surgery-method`:
 
 1. **A. Expansión exacta de alta temperatura (`Z2AreaLaw`)**:
