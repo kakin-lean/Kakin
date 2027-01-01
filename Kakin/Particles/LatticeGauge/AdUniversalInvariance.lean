@@ -1,9 +1,20 @@
 /-
-Copyright (c) 2026 Eduardo Nava-Hernandez. All rights reserved.
-Released under the NRS Noncommercial License 1.0.0.
-Authors: Eduardo Nava-Hernandez
+Copyright (c) 2026 Eduardo Nava Hernández. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eduardo Nava Hernández
+-/
+module
 
-# AdUniversalInvariance.lean — La Invariancia Universal de Ad y el Salto Espectral Inevitable
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+
+/-!
+# AdUniversalInvariance — La Invariancia Universal de Ad y el Salto Espectral Inevitable
 
 Formalización directa en Lean 4 + Mathlib del hilo unificado de 5 partes:
 1/5 — Unicidad de la fuente (`d` como invariante estructural generado por `Ad`).
@@ -16,13 +27,7 @@ Solo axiomas estándar de Lean 4: `[propext, Classical.choice, Quot.sound]`.
 Cero `sorry`, cero `axiom`.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+@[expose] public section
 
 namespace AdUniversalInvariance
 
@@ -242,11 +247,3 @@ theorem projection_preserves_invariant (r : FrameworkRealization) (hd : r.source
   exact ⟨heq, heq ▸ massSq_four_pos, heq ▸ massSq_four_lt_szego⟩
 
 end AdUniversalInvariance
-
-#print axioms AdUniversalInvariance.source_defect_unique
-#print axioms AdUniversalInvariance.massSq_four_pos
-#print axioms AdUniversalInvariance.massSq_four_lt_szego
-#print axioms AdUniversalInvariance.framework_four_band
-#print axioms AdUniversalInvariance.mandelstam_tamm_energy_cost
-#print axioms AdUniversalInvariance.mandatory_mass_defect
-#print axioms AdUniversalInvariance.physlib_1d_contains_4d_bound

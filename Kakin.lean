@@ -88,3 +88,4 @@ public import Kakin.Particles.LatticeGauge.SquatterManUnifiedChain
 public import Kakin.Particles.LatticeGauge.Deletron
 public import Kakin.Particles.LatticeGauge.Z2WilsonAreaLaw
 public import Kakin.Particles.LatticeGauge.UnifiedGaugeYukawaTightBinding
+public import Kakin.Particles.LatticeGauge.AdUniversalInvariance
